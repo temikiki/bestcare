@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Best Care Wellness Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --obsidian:#0c0c0e;--charcoal:#141416;--ink:#1c1c20;
+  --gold:#c9a96e;--gold-light:#e0c48e;--gold-muted:#8a6f45;
+  --cream:#f5f0e8;--text-dim:#7a7570;--text-mid:#b0aa9f;
+  --border:rgba(201,169,110,0.18);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--obsidian);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-weight:300;letter-spacing:0.04em;overflow-x:hidden;}
+
+/* PAGE VIEWS */
+.page{display:none;}
+.page.active{display:block;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 52px;background:rgba(12,12,14,0.97);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:0.12em;color:var(--gold);text-decoration:none;text-transform:uppercase;flex-shrink:0;cursor:pointer;}
+.nav-logo span{font-style:italic;font-weight:300;color:var(--cream);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-mid);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;transition:color 0.3s;cursor:pointer;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 22px;font-family:'Josefin Sans',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;white-space:nowrap;cursor:pointer;}
+.nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-toggle span{display:block;width:24px;height:1px;background:var(--gold);}
+.nav-drawer{display:none;position:fixed;inset:0;z-index:99;background:rgba(12,12,14,0.98);flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.nav-drawer.open{display:flex;}
+.nav-drawer a{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--cream);text-decoration:none;letter-spacing:0.06em;transition:color 0.3s;cursor:pointer;}
+.nav-drawer a:hover{color:var(--gold);}
+.drawer-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--text-mid);font-size:1.6rem;cursor:pointer;line-height:1;}
+
+/* HERO */
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 72px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(201,169,110,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 15% 85%,rgba(201,169,110,0.04) 0%,transparent 50%),linear-gradient(160deg,#0c0c0e 0%,#141416 40%,#0f0e10 100%);}
+.hero-grain{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a96e' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.hero-vline{position:absolute;top:0;left:100px;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(201,169,110,0.2) 30%,rgba(201,169,110,0.2) 70%,transparent);}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp 0.9s 0.2s forwards;}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold);flex-shrink:0;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6.8rem);font-weight:300;line-height:0.94;letter-spacing:-0.01em;max-width:780px;opacity:0;animation:fadeUp 0.9s 0.4s forwards;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{margin-top:28px;max-width:540px;color:var(--text-mid);font-size:1.05rem;line-height:1.85;letter-spacing:0.03em;opacity:0;animation:fadeUp 0.9s 0.6s forwards;}
+.hero-btns{display:flex;gap:20px;align-items:center;margin-top:44px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.9s 0.8s forwards;}
+.hero-badge{position:absolute;right:52px;bottom:72px;width:110px;height:110px;border-radius:50%;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;opacity:0;animation:fadeIn 1s 1.2s forwards;}
+.badge-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);line-height:1;}
+.badge-t{font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);line-height:1.45;}
+
+/* HERO RIGHT */
+.hero-right{position:absolute;right:0;top:0;bottom:0;width:42%;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;animation:fadeIn 1.6s 0.6s forwards;}
+.hero-right svg{width:100%;height:100%;}
+.leaf-float-a{animation:leafA 8s ease-in-out infinite;transform-origin:center;}
+.leaf-float-b{animation:leafB 10s ease-in-out infinite;transform-origin:center;}
+.leaf-float-c{animation:leafC 7s ease-in-out infinite;transform-origin:center;}
+.leaf-float-d{animation:leafD 12s ease-in-out infinite;transform-origin:center;}
+.leaf-float-e{animation:leafE 9s ease-in-out infinite;transform-origin:center;}
+@keyframes leafA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-6px,-10px) rotate(2deg)}}
+@keyframes leafB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(5px,-8px) rotate(-2.5deg)}}
+@keyframes leafC{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-4px,8px) rotate(1.5deg)}}
+@keyframes leafD{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(7px,-6px) rotate(-1.8deg)}}
+@keyframes leafE{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-5px,6px) rotate(2.2deg)}}
+.petal-drift{animation:petalDrift 5s ease-in-out infinite;}
+.petal-drift:nth-child(2n){animation-duration:6.5s;animation-delay:1s;}
+.petal-drift:nth-child(3n){animation-duration:7s;animation-delay:2s;}
+@keyframes petalDrift{0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(-4px,-6px) rotate(8deg) scale(1.05)}}
+
+/* BOTANICAL ACCENT */
+.hero-accent{display:block;margin-bottom:32px;opacity:0;animation:fadeIn 1.2s 0.1s forwards;line-height:0;}
+.hero-accent svg{display:block;}
+.branch-sway{transform-origin:10px 110px;animation:sway 6s ease-in-out infinite;}
+@keyframes sway{0%,100%{transform:rotate(0deg)}40%{transform:rotate(1.8deg)}70%{transform:rotate(-1.2deg)}}
+.petal-shimmer{animation:shimmer 4s ease-in-out infinite;}
+.petal-shimmer:nth-child(2){animation-delay:0.6s;}
+.petal-shimmer:nth-child(3){animation-delay:1.2s;}
+@keyframes shimmer{0%,100%{opacity:0.75}50%{opacity:1}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;padding:32px 0;background:var(--ink);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;}
+.m-item{display:flex;align-items:center;gap:36px;padding:0 36px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text-dim);white-space:nowrap;}
+.m-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SHARED */
+section{padding:100px 52px;}
+.s-label{font-size:0.65rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.s-label::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:300;line-height:1.08;letter-spacing:-0.01em;}
+.s-title em{font-style:italic;color:var(--gold);}
+hr.divider{border:none;border-top:1px solid var(--border);}
+
+/* BUTTONS */
+.btn-gold{background:var(--gold);color:var(--obsidian);padding:15px 38px;border:none;cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.3s;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{background:transparent;border:none;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:color 0.3s;}
+.btn-ghost:hover{color:var(--gold);}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:13px 28px;font-family:'Josefin Sans',sans-serif;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;display:inline-block;}
+.btn-outline:hover{background:var(--gold);color:var(--obsidian);}
+
+/* SERVICES */
+#services{background:var(--charcoal);}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:24px;}
+.svc-intro{max-width:380px;color:var(--text-mid);font-size:0.95rem;line-height:1.9;margin-top:18px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.svc-card{background:var(--ink);padding:44px 36px;border:1px solid transparent;transition:border-color 0.35s,background 0.35s,transform 0.35s;position:relative;overflow:hidden;cursor:pointer;}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 0.45s;}
+.svc-card:hover{border-color:var(--border);background:#1f1f23;transform:translateY(-3px);}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:0.78rem;color:var(--gold-muted);letter-spacing:0.2em;margin-bottom:28px;}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:14px;line-height:1.2;}
+.svc-desc{font-size:0.92rem;color:var(--text-mid);line-height:1.88;}
+.svc-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;margin-top:24px;transition:gap 0.3s;cursor:pointer;background:none;border:none;font-family:'Josefin Sans',sans-serif;}
+.svc-link:hover{gap:13px;}
+.svc-quote-card{background:linear-gradient(160deg,rgba(201,169,110,0.07) 0%,transparent 80%);padding:44px 36px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--border);}
+.svc-quote-card blockquote{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--text-mid);line-height:1.7;margin-bottom:18px;}
+.svc-quote-card cite{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-muted);font-style:normal;}
+
+/* ABOUT */
+#about{background:var(--obsidian);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;}
+.about-visual{position:relative;}
+.about-frame-outer{position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid rgba(201,169,110,0.08);}
+.about-frame-inner{aspect-ratio:3/4;background:var(--ink);border:1px solid var(--border);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.about-ph-icon{font-size:2.5rem;opacity:0.15;}
+.about-ph-text{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);}
+.about-ph-sub{font-size:0.55rem;color:var(--text-dim);opacity:0.6;letter-spacing:0.1em;}
+.about-circle{position:absolute;top:-24px;right:-24px;width:100px;height:100px;border-radius:50%;border:1px solid var(--border);opacity:0.4;}
+.about-quote-block{margin:28px 0;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,110,0.04);}
+.about-quote-block p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;line-height:1.65;color:var(--cream);}
+.about-quote-block cite{display:block;margin-top:10px;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-muted);font-style:normal;}
+.about-bio{color:var(--text-mid);font-size:0.95rem;line-height:1.95;margin-bottom:16px;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;padding-top:40px;border-top:1px solid var(--border);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--gold);line-height:1;}
+.stat-l{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-top:7px;line-height:1.5;}
+
+/* BOOKING SECTION on homepage */
+#booking{background:var(--charcoal);}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;}
+.book-info-bio{color:var(--text-mid);font-size:0.95rem;line-height:1.9;margin:20px 0 40px;}
+.contact-items{display:flex;flex-direction:column;}
+.ci{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--border);}
+.ci:last-child{border-bottom:none;}
+.ci-icon{width:36px;height:36px;flex-shrink:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:0.9rem;}
+.ci-lbl{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;}
+.ci-val{font-size:0.92rem;color:var(--cream);line-height:1.55;}
+
+/* FORM STYLES (shared) */
+.form-box{padding:48px 44px;background:var(--ink);border:1px solid var(--border);}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;margin-bottom:32px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.fg label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);}
+.fg input,.fg select,.fg textarea{background:transparent;border:1px solid rgba(201,169,110,0.2);color:var(--cream);padding:14px 15px;font-family:'Josefin Sans',sans-serif;font-size:0.9rem;letter-spacing:0.04em;outline:none;transition:border-color 0.3s;-webkit-appearance:none;appearance:none;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg select option{background:var(--ink);}
+.fg textarea{height:100px;resize:none;}
+.form-btn{width:100%;background:var(--gold);color:var(--obsidian);padding:18px;border:none;cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;transition:background 0.3s;margin-top:6px;}
+.form-btn:hover{background:var(--gold-light);}
+.form-note{font-size:0.65rem;color:var(--text-dim);letter-spacing:0.08em;text-align:center;margin-top:14px;line-height:1.65;}
+.success-msg{display:none;text-align:center;padding:60px 0;}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:14px;}
+.success-sub{font-size:0.92rem;color:var(--text-mid);line-height:1.85;max-width:400px;margin:0 auto;}
+
+/* FOOTER */
+footer{background:var(--obsidian);padding:52px 52px 36px;border-top:1px solid var(--border);}
+.ft-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:20px;}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);}
+.ft-logo span{font-style:italic;color:var(--cream);}
+.ft-links{display:flex;gap:36px;flex-wrap:wrap;}
+.ft-links a{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color 0.3s;cursor:pointer;}
+.ft-links a:hover{color:var(--gold);}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.ft-copy{font-size:0.62rem;color:var(--text-dim);letter-spacing:0.08em;}
+.ft-social{display:flex;gap:12px;}
+.soc{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.7rem;text-decoration:none;transition:all 0.3s;}
+.soc:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SUB-PAGE LAYOUT */
+.subpage{min-height:100vh;padding:80px 52px;}
+.subpage-inner{max-width:1100px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:10px;color:var(--text-mid);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:'Josefin Sans',sans-serif;margin-bottom:52px;transition:color 0.3s;padding:0;}
+.back-btn:hover{color:var(--gold);}
+.back-btn::before{content:'←';}
+.subpage-header{margin-bottom:64px;}
+.subpage-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.subpage-info{padding-right:20px;}
+.subpage-info p{color:var(--text-mid);font-size:0.95rem;line-height:1.9;margin-top:20px;margin-bottom:28px;}
+.subpage-info ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+.subpage-info ul li{display:flex;align-items:flex-start;gap:12px;font-size:0.88rem;color:var(--text-mid);line-height:1.6;}
+.subpage-info ul li::before{content:'✦';color:var(--gold);font-size:0.6rem;margin-top:4px;flex-shrink:0;}
+.subpage-divider{width:48px;height:1px;background:var(--gold);opacity:0.5;margin:28px 0;}
+
+/* BOOK A SESSION - service cards */
+.session-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px;}
+.session-card{background:var(--ink);border:1px solid var(--border);padding:28px 24px;cursor:pointer;transition:all 0.3s;position:relative;}
+.session-card:hover,.session-card.selected{border-color:var(--gold);background:#1f1f23;}
+.session-card.selected::after{content:'✓';position:absolute;top:14px;right:16px;color:var(--gold);font-size:0.8rem;}
+.sc-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:6px;}
+.sc-duration{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-muted);}
+
+/* TABLET */
+@media(min-width:769px) and (max-width:1024px){
+  nav{padding:20px 36px;}
+  section{padding:80px 36px;}
+  #hero{padding:0 36px 64px;}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{gap:52px;}
+  .book-grid{gap:44px;}
+  .form-box{padding:40px 32px;}
+  footer{padding:44px 36px 32px;}
+  .subpage{padding:60px 36px;}
+  .subpage-grid{gap:44px;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:18px 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-toggle{display:flex;}
+  .hero-accent{display:flex;justify-content:center;}
+  .hero-accent svg{width:180px;height:auto;}
+  .hero-right{display:none;}
+  #hero{min-height:100svh;padding:80px 24px 56px;justify-content:flex-end;}
+  .hero-vline{left:24px;}
+  .hero-badge{display:none;}
+  .hero-eyebrow{font-size:0.62rem;margin-bottom:16px;}
+  .hero-h1{font-size:clamp(2.6rem,11vw,3.8rem);max-width:100%;}
+  .hero-sub{font-size:0.95rem;max-width:100%;margin-top:18px;}
+  .hero-btns{flex-direction:column;align-items:stretch;gap:14px;margin-top:32px;}
+  .btn-gold{text-align:center;padding:16px 24px;font-size:0.7rem;}
+  .btn-ghost{justify-content:center;font-size:0.7rem;}
+  .m-item{font-size:0.88rem;gap:24px;padding:0 24px;}
+  section{padding:64px 24px;}
+  .svc-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:36px;}
+  .svc-intro{max-width:100%;font-size:0.92rem;}
+  .svc-grid{grid-template-columns:1fr;}
+  .svc-card{padding:36px 28px;}
+  .svc-name{font-size:1.4rem;}
+  .svc-desc{font-size:0.9rem;}
+  .svc-quote-card{padding:36px 28px;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-visual{max-width:280px;margin:0 auto;}
+  .about-frame-outer,.about-circle{display:none;}
+  .about-frame-inner{aspect-ratio:4/3;}
+  .about-quote-block p{font-size:1.1rem;}
+  .about-bio{font-size:0.92rem;}
+  .about-stats{gap:16px;}
+  .stat-n{font-size:2rem;}
+  .book-grid{grid-template-columns:1fr;gap:48px;}
+  .form-box{padding:32px 22px;}
+  .form-row-2{grid-template-columns:1fr;}
+  footer{padding:40px 24px 28px;}
+  .ft-top{flex-direction:column;align-items:flex-start;gap:20px;}
+  .ft-links{gap:18px;}
+  .ft-bottom{flex-direction:column;align-items:flex-start;gap:12px;}
+  .subpage{padding:40px 24px;}
+  .subpage-grid{grid-template-columns:1fr;gap:40px;}
+  .subpage-info{padding-right:0;}
+  .session-cards{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="goTo('home')">Best Care <span>Wellness</span></span>
+  <ul class="nav-links">
+    <li><a onclick="goTo('home');scrollToSection('services')">Services</a></li>
+    <li><a onclick="goTo('home');scrollToSection('about')">About Kay</a></li>
+    <li><a onclick="goTo('book-session')">Book</a></li>
+  </ul>
+  <span class="nav-cta" onclick="goTo('book-session')">Book a Session</span>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" onclick="toggleMenu()">✕</button>
+  <a onclick="goTo('home');scrollToSection('services');toggleMenu()">Services</a>
+  <a onclick="goTo('home');scrollToSection('about');toggleMenu()">About Kay</a>
+  <a onclick="goTo('book-session');toggleMenu()">Book a Session</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-vline"></div>
+
+    <!-- Botanical accent -->
+    <div class="hero-accent">
+      <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="branch-sway">
+          <path d="M10 108 Q60 90 110 72 Q150 58 200 45 Q225 38 248 30" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+          <path d="M55 93 Q52 76 44 62" stroke="#c9a96e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M90 80 Q92 63 100 50" stroke="#c9a96e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M130 68 Q135 50 140 36" stroke="#c9a96e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M168 56 Q178 40 180 26" stroke="#c9a96e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M210 42 Q220 28 218 14" stroke="#c9a96e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          <path d="M55 93 Q30 70 26 50 Q28 48 32 52 Q50 68 55 93Z" fill="#c9a96e" opacity="0.22"/>
+          <path d="M55 93 Q30 70 26 50" stroke="#c9a96e" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+          <path d="M90 80 Q72 58 74 40 Q77 38 79 42 Q84 62 90 80Z" fill="#c9a96e" opacity="0.25"/>
+          <path d="M90 80 Q72 58 74 40" stroke="#c9a96e" stroke-width="0.8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M90 80 Q100 57 110 44 Q113 43 112 47 Q105 62 90 80Z" fill="#c9a96e" opacity="0.2"/>
+          <path d="M130 68 Q114 47 118 28 Q121 26 123 30 Q128 50 130 68Z" fill="#c9a96e" opacity="0.28"/>
+          <path d="M130 68 Q148 46 148 26 Q151 24 152 28 Q148 48 130 68Z" fill="#c9a96e" opacity="0.2"/>
+          <path d="M168 56 Q155 36 162 18 Q165 16 166 20 Q166 38 168 56Z" fill="#c9a96e" opacity="0.26"/>
+          <path d="M168 56 Q185 35 188 16 Q191 15 191 19 Q186 38 168 56Z" fill="#c9a96e" opacity="0.18"/>
+          <path d="M210 42 Q200 24 208 10 Q211 9 211 13 Q210 28 210 42Z" fill="#c9a96e" opacity="0.28"/>
+          <path d="M210 42 Q224 22 230 8 Q233 7 232 11 Q226 28 210 42Z" fill="#c9a96e" opacity="0.2"/>
+          <g class="petal-shimmer" transform="translate(36 38) rotate(-20)">
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.55"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.5" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.5" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="2.5" fill="#c9a96e" opacity="0.8"/>
+          </g>
+          <g class="petal-shimmer" transform="translate(106 28) rotate(15) scale(0.7)">
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.5"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.4" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.4" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#c9a96e" opacity="0.8"/>
+          </g>
+          <g class="petal-shimmer" transform="translate(240 22) rotate(-10) scale(0.55)">
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.55"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.5" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.45" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-7" rx="3.5" ry="6" fill="#c9a96e" opacity="0.5" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="2" fill="#c9a96e" opacity="0.85"/>
+          </g>
+          <circle cx="20" cy="55" r="1.5" fill="#c9a96e" opacity="0.4"/>
+          <circle cx="68" cy="30" r="1.2" fill="#c9a96e" opacity="0.35"/>
+          <circle cx="145" cy="15" r="1.5" fill="#c9a96e" opacity="0.4"/>
+          <circle cx="250" cy="42" r="1.2" fill="#c9a96e" opacity="0.3"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-eyebrow">Phoenix, Arizona · Est. 30+ Years</div>
+    <h1 class="hero-h1">Where healing<br>becomes an <em>art form.</em></h1>
+    <p class="hero-sub">Premium wellness treatments curated for your body's deepest restoration — where over 30 years of clinical expertise meets pure luxury. Every session is personal. Every result is real.</p>
+    <div class="hero-btns">
+      <span class="btn-gold" onclick="goTo('reserve')">Reserve Your Experience</span>
+      <span class="btn-ghost" onclick="goTo('home');setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),50)">Explore Services →</span>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-n">30+</div>
+      <div class="badge-t">Years of<br>Excellence</div>
+    </div>
+
+    <!-- Right botanical panel -->
+    <div class="hero-right">
+      <svg viewBox="0 0 420 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="glowCenter" cx="50%" cy="45%" r="45%">
+            <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.07"/>
+            <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="420" height="700" fill="url(#glowCenter)"/>
+        <path d="M210 680 Q208 560 212 440 Q215 320 205 200 Q200 140 210 80" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+        <g class="leaf-float-a">
+          <path d="M210 380 Q160 320 100 290 Q60 272 30 268" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+          <path d="M210 380 Q130 330 80 310 Q60 305 55 320 Q80 360 140 375 Q180 380 210 380Z" fill="#c9a96e" opacity="0.14"/>
+          <path d="M210 380 Q130 330 80 310" stroke="#c9a96e" stroke-width="0.7" opacity="0.45"/>
+          <path d="M165 355 Q138 320 145 295 Q148 292 150 296 Q155 318 165 355Z" fill="#c9a96e" opacity="0.18"/>
+          <path d="M165 355 Q138 320 145 295" stroke="#c9a96e" stroke-width="0.7" opacity="0.4"/>
+        </g>
+        <g class="leaf-float-b">
+          <path d="M210 460 Q260 400 300 370 Q340 342 375 330" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M210 460 Q275 415 330 400 Q365 392 375 408 Q350 440 290 444 Q245 444 210 460Z" fill="#c9a96e" opacity="0.13"/>
+          <path d="M250 440 Q272 398 285 375 Q288 372 290 376 Q285 400 250 440Z" fill="#c9a96e" opacity="0.2"/>
+        </g>
+        <g class="leaf-float-c">
+          <path d="M208 260 Q165 210 120 185 Q85 164 55 160" stroke="#c9a96e" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+          <path d="M208 260 Q148 218 100 198 Q72 188 65 200 Q78 228 125 238 Q170 244 208 260Z" fill="#c9a96e" opacity="0.15"/>
+          <path d="M170 248 Q148 210 152 186 Q154 183 157 187 Q160 208 170 248Z" fill="#c9a96e" opacity="0.2"/>
+        </g>
+        <g class="leaf-float-d">
+          <path d="M212 200 Q255 158 295 135 Q330 115 365 108" stroke="#c9a96e" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+          <path d="M212 200 Q268 162 315 148 Q348 138 358 152 Q340 175 294 178 Q248 178 212 200Z" fill="#c9a96e" opacity="0.13"/>
+          <path d="M248 185 Q265 148 278 128 Q281 125 282 129 Q278 152 248 185Z" fill="#c9a96e" opacity="0.2"/>
+        </g>
+        <g class="leaf-float-e">
+          <path d="M210 540 Q158 500 112 488 Q75 478 48 482" stroke="#c9a96e" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+          <path d="M210 540 Q152 504 108 494 Q78 488 72 502 Q92 526 138 530 Q178 532 210 540Z" fill="#c9a96e" opacity="0.12"/>
+          <path d="M168 532 Q148 500 155 476 Q157 473 160 477 Q160 502 168 532Z" fill="#c9a96e" opacity="0.18"/>
+        </g>
+        <g class="leaf-float-a">
+          <path d="M210 80 Q192 48 196 22 Q199 18 202 22 Q206 48 210 80Z" fill="#c9a96e" opacity="0.22"/>
+          <path d="M210 80 Q228 44 228 18 Q231 15 232 19 Q230 46 210 80Z" fill="#c9a96e" opacity="0.18"/>
+        </g>
+        <g class="petal-drift" transform="translate(130 310)">
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.45"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.45" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.42" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.42" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.45" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="6" fill="#c9a96e" opacity="0.9"/>
+          <circle cx="0" cy="0" r="3" fill="#e0c48e" opacity="0.8"/>
+        </g>
+        <g class="petal-drift" transform="translate(305 155) scale(0.75)">
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.4"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.4" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.38" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.38" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.4" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="6" fill="#c9a96e" opacity="0.85"/>
+          <circle cx="0" cy="0" r="3" fill="#e0c48e" opacity="0.75"/>
+        </g>
+        <g class="petal-drift" transform="translate(95 510) scale(0.65)">
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.38"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.38" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.35" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.35" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="13" fill="#c9a96e" opacity="0.38" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="5" fill="#c9a96e" opacity="0.8"/>
+          <circle cx="0" cy="0" r="2.5" fill="#e0c48e" opacity="0.7"/>
+        </g>
+        <circle cx="68" cy="240" r="2" fill="#c9a96e" opacity="0.35"/>
+        <circle cx="355" cy="280" r="1.5" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="40" cy="380" r="2.5" fill="#c9a96e" opacity="0.28"/>
+        <circle cx="155" cy="135" r="2" fill="#c9a96e" opacity="0.3"/>
+        <line x1="390" y1="80" x2="390" y2="620" stroke="#c9a96e" stroke-width="0.5" opacity="0.12" stroke-dasharray="4 6"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="m-item"><span>Body Contouring</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Lymphatic Drainage</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Myers Cocktail IV</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Vibration Therapy</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Express Wellness</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Healthcare Consulting</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Wellness Coaching</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Body Contouring</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Lymphatic Drainage</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Myers Cocktail IV</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Vibration Therapy</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Express Wellness</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Healthcare Consulting</span><span class="m-dot"></span></div>
+      <div class="m-item"><span>Wellness Coaching</span><span class="m-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="svc-head">
+      <div>
+        <div class="s-label">Our Offerings</div>
+        <h2 class="s-title">Treatments crafted<br>for <em>your wellbeing.</em></h2>
+      </div>
+      <p class="svc-intro">Each treatment at Best Care is a bespoke experience — thoughtfully designed to restore, renew, and revitalize. Our team brings over three decades of healthcare expertise to every single session.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card" onclick="goTo('book-treatment','Body Contouring &amp; Lymphatic Drainage')">
+        <div class="svc-num">01</div>
+        <div class="svc-name">Body Contouring &amp; Lymphatic Drainage</div>
+        <p class="svc-desc">Advanced sculpting and drainage techniques that stimulate circulation, reduce bloat, and reveal your body's natural contours — delivering visible, lasting results from the very first session.</p>
+        <span class="svc-link">Book Treatment →</span>
+      </div>
+      <div class="svc-card" onclick="goTo('book-treatment','Myers Cocktail IV Hydration')">
+        <div class="svc-num">02</div>
+        <div class="svc-name">Myers Cocktail IV Hydration</div>
+        <p class="svc-desc">A premium intravenous blend of essential vitamins and minerals, administered by clinical professionals to deeply elevate your energy, immunity, and overall vitality from the inside out.</p>
+        <span class="svc-link">Book Treatment →</span>
+      </div>
+      <div class="svc-card" onclick="goTo('book-treatment','Vibration Therapy')">
+        <div class="svc-num">03</div>
+        <div class="svc-name">Vibration Therapy</div>
+        <p class="svc-desc">Whole-body vibration sessions that strengthen muscles, improve bone density, enhance flexibility, and stimulate deep metabolic function — all in a single, focused treatment.</p>
+        <span class="svc-link">Book Treatment →</span>
+      </div>
+      <div class="svc-card" onclick="goTo('book-treatment','Express Wellness Session')">
+        <div class="svc-num">04</div>
+        <div class="svc-name">Express Wellness Sessions</div>
+        <p class="svc-desc">Precisely crafted 30-minute treatments designed for the discerning client who demands maximum results — luxury care that respects your schedule without ever compromising on quality.</p>
+        <span class="svc-link">Book Treatment →</span>
+      </div>
+      <div class="svc-card" onclick="goTo('consultation')">
+        <div class="svc-num">05</div>
+        <div class="svc-name">Healthcare Business Consulting</div>
+        <p class="svc-desc">Expert one-on-one guidance from Kay Bodude for entrepreneurs launching group homes, assisted living, or home health businesses. Personalized strategy sessions conducted via Zoom.</p>
+        <span class="svc-link">Schedule Consultation →</span>
+      </div>
+      <div class="svc-quote-card">
+        <blockquote>"Your wellness journey deserves nothing less than extraordinary care and unwavering commitment to your transformation."</blockquote>
+        <cite>— Kay Bodude, Founder</cite>
+        <span class="btn-gold" onclick="goTo('consultation')" style="margin-top:32px;font-size:0.68rem;padding:13px 28px;cursor:pointer;">Book a Consultation</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-frame-outer"></div>
+        <div class="about-frame-inner">
+          <div class="about-ph-icon">◈</div>
+          <div class="about-ph-text">Photo of Kay Bodude</div>
+          <div class="about-ph-sub">Replace with professional portrait</div>
+        </div>
+        <div class="about-circle"></div>
+      </div>
+      <div>
+        <div class="s-label">The Founder</div>
+        <h2 class="s-title">Meet <em>Kay Bodude</em></h2>
+        <div class="about-quote-block">
+          <p>"True wellness is not a luxury — it is your birthright. I built Best Care to make that truth tangible for everyone who walks through our doors."</p>
+          <cite>Kay Bodude · Founder &amp; Lead Practitioner</cite>
+        </div>
+        <p class="about-bio">With over 30 years navigating the healthcare landscape, Kay Bodude founded Best Care Wellness Center on a singular belief: that every person deserves care of the highest caliber. Drawing on her deep clinical background, Kay has curated a suite of transformative treatments that merge medical precision with the art of restoration.</p>
+        <p class="about-bio">Beyond the treatment room, Kay is a sought-after consultant for healthcare entrepreneurs — providing expert, personalized guidance to those building group homes, assisted living facilities, and home health agencies across the country.</p>
+        <div class="about-stats">
+          <div><div class="stat-n">30+</div><div class="stat-l">Years in Healthcare</div></div>
+          <div><div class="stat-n">500+</div><div class="stat-l">Clients Served</div></div>
+          <div><div class="stat-n">5★</div><div class="stat-l">Average Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- BOOKING SECTION -->
+  <section id="booking">
+    <div class="book-grid">
+      <div>
+        <div class="s-label">Reservations</div>
+        <h2 class="s-title">Begin your<br><em>transformation.</em></h2>
+        <p class="book-info-bio">Reserve your session at Best Care Wellness Center. Our team will personally confirm your appointment and prepare a bespoke experience tailored entirely to your needs.</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">✦</div>
+            <div><div class="ci-lbl">Location</div><div class="ci-val">321 W. Hatcher Road, Phoenix, AZ 85021</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">✉</div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val">info@wearebestcare.com</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">◎</div>
+            <div><div class="ci-lbl">Hours</div><div class="ci-val">Mon – Sat · 9:00 AM – 7:00 PM<br>Sunday · By Appointment Only</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="form-box">
+          <form id="home-form"><div class="form-title">Quick Enquiry</div>
+          <div class="form-row-2">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@email.com"></div>
+          <div class="fg">
+            <label>I'm interested in</label>
+            <select>
+              <option value="">Select a treatment…</option>
+              <option>Body Contouring / Lymphatic Drainage</option>
+              <option>Myers Cocktail IV Hydration</option>
+              <option>Vibration Therapy</option>
+              <option>Express Wellness Session</option>
+              <option>Healthcare Business Consulting</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Any questions or special requests…"></textarea></div>
+          <button class="form-btn" onclick="submitForm('home-form','home-success')">Send Enquiry</button></form>
+          <p class="form-note">We respond within 24 hours</p>
+        </div>
+        <div class="success-msg" id="home-success">
+          <div class="success-title">Thank You ✦</div>
+          <p class="success-sub">Your enquiry has been received. Kay's team will be in touch shortly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-top">
+      <div class="ft-logo">Best Care <span>Wellness Center</span></div>
+      <div class="ft-links">
+        <a onclick="scrollToSection('services')">Services</a>
+        <a onclick="scrollToSection('about')">About</a>
+        <a onclick="goTo('book-session')">Book</a>
+        <a onclick="goTo('privacy')">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2026 Best Care Wellness Center · Phoenix, AZ · All rights reserved</div>
+      <div class="ft-social">
+        <a class="soc">ig</a><a class="soc">fb</a><a class="soc">li</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════
+     PAGE: BOOK A SESSION
+═══════════════════════════════════════ -->
+<div id="page-book-session" class="page">
+  <div class="subpage" style="background:var(--charcoal);">
+    <div class="subpage-inner">
+      <button class="back-btn" onclick="goTo('home')">Back to Home</button>
+      <div class="subpage-header">
+        <div class="s-label">Reserve</div>
+        <h1 class="s-title">Book a <em>Session</em></h1>
+        <div class="subpage-divider"></div>
+        <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.85;max-width:560px;margin-top:16px;">Choose your treatment below and complete the booking form. Our team personally reviews every request and confirms within 24 hours.</p>
+      </div>
+      <div class="subpage-grid">
+        <div class="subpage-info">
+          <p>Select the service you'd like to book. Not sure which treatment is right for you? Add a note in the message field and Kay's team will guide you.</p>
+          <div class="session-cards" id="sessionCards">
+            <div class="session-card" onclick="selectService(this,'Body Contouring / Lymphatic Drainage')">
+              <div class="sc-name">Body Contouring &amp; Lymphatic Drainage</div>
+              <div class="sc-duration">60–90 min</div>
+            </div>
+            <div class="session-card" onclick="selectService(this,'Myers Cocktail IV Hydration')">
+              <div class="sc-name">Myers Cocktail IV Hydration</div>
+              <div class="sc-duration">45–60 min</div>
+            </div>
+            <div class="session-card" onclick="selectService(this,'Vibration Therapy')">
+              <div class="sc-name">Vibration Therapy</div>
+              <div class="sc-duration">30–45 min</div>
+            </div>
+            <div class="session-card" onclick="selectService(this,'Express Wellness Session')">
+              <div class="sc-name">Express Wellness Session</div>
+              <div class="sc-duration">30 min</div>
+            </div>
+          </div>
+          <div style="margin-top:36px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,110,0.04);">
+            <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--cream);line-height:1.6;">"Every session is prepared with your personal goals in mind."</p>
+            <p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-muted);margin-top:10px;">— Kay Bodude</p>
+          </div>
+        </div>
+        <div>
+          <div class="form-box">
+            <div class="form-title">Complete Your Booking</div>
+            <form id="book-session-form">
+              <div class="form-row-2">
+                <div class="fg"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+                <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+              </div>
+              <div class="fg"><label>Email Address</label><input type="email" id="bs-email" placeholder="jane@email.com" required></div>
+              <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+              <div class="fg">
+                <label>Selected Service</label>
+                <select id="bs-service">
+                  <option value="">Choose a treatment above or select here…</option>
+                  <option>Body Contouring / Lymphatic Drainage</option>
+                  <option>Myers Cocktail IV Hydration</option>
+                  <option>Vibration Therapy</option>
+                  <option>Express Wellness Session</option>
+                </select>
+              </div>
+              <div class="fg"><label>Preferred Date</label><input type="date"></div>
+              <div class="fg"><label>Preferred Time</label>
+                <select>
+                  <option value="">Select a time…</option>
+                  <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+                  <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                  <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+                </select>
+              </div>
+              <div class="fg"><label>Health Notes / Special Requests</label><textarea placeholder="Any health considerations, allergies, or requests…"></textarea></div>
+              <button type="button" class="form-btn" onclick="submitForm('book-session-form','bs-success')">Confirm Booking</button>
+              <p class="form-note">Confirmation sent within 24 hours · Free cancellation 48hrs before</p>
+            </form>
+            <div class="success-msg" id="bs-success">
+              <div class="success-title">Booking Received ✦</div>
+              <p class="success-sub">Thank you! Kay's team will confirm your appointment within 24 hours and send all the details to your email.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE: RESERVE YOUR EXPERIENCE
+═══════════════════════════════════════ -->
+<div id="page-reserve" class="page">
+  <div class="subpage" style="background:var(--obsidian);">
+    <div class="subpage-inner">
+      <button class="back-btn" onclick="goTo('home')">Back to Home</button>
+      <div class="subpage-grid">
+        <div class="subpage-info">
+          <div class="s-label">Bespoke Wellness</div>
+          <h1 class="s-title">Reserve Your <em>Experience</em></h1>
+          <div class="subpage-divider"></div>
+          <p>This is more than a booking — it's the beginning of a deeply personal wellness journey. Tell us about yourself and we'll design an experience tailored entirely to your goals.</p>
+          <ul>
+            <li>Personalised pre-session consultation with Kay</li>
+            <li>Customised treatment plan based on your wellness goals</li>
+            <li>Dedicated suite prepared to your preferences</li>
+            <li>Follow-up care recommendations after every session</li>
+            <li>Priority scheduling for returning clients</li>
+          </ul>
+          <div style="margin-top:40px;padding:28px 32px;background:var(--ink);border:1px solid var(--border);">
+            <div class="s-label" style="margin-bottom:12px;">Location</div>
+            <p style="color:var(--cream);font-size:0.9rem;line-height:1.7;">321 W. Hatcher Road<br>Phoenix, Arizona 85021</p>
+            <p style="color:var(--text-mid);font-size:0.82rem;margin-top:12px;">Mon–Sat · 9:00 AM – 7:00 PM<br>Sunday · By Appointment Only</p>
+          </div>
+        </div>
+        <div>
+          <div class="form-box">
+            <div class="form-title">Reserve Your Experience</div>
+            <form id="reserve-form">
+              <div class="form-row-2">
+                <div class="fg"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+                <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+              </div>
+              <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@email.com" required></div>
+              <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+              <div class="fg">
+                <label>Primary Wellness Goal</label>
+                <select>
+                  <option value="">What brings you to Best Care?</option>
+                  <option>Body Sculpting &amp; Contouring</option>
+                  <option>Energy &amp; Immunity Boost</option>
+                  <option>Stress Relief &amp; Recovery</option>
+                  <option>Overall Wellness &amp; Vitality</option>
+                  <option>Post-procedure Recovery</option>
+                  <option>Not sure — I'd like guidance</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Preferred Treatment</label>
+                <select>
+                  <option value="">Select or let Kay recommend…</option>
+                  <option>Body Contouring / Lymphatic Drainage</option>
+                  <option>Myers Cocktail IV Hydration</option>
+                  <option>Vibration Therapy</option>
+                  <option>Express Wellness Session</option>
+                  <option>Let Kay recommend based on my goals</option>
+                </select>
+              </div>
+              <div class="fg"><label>Preferred Date</label><input type="date"></div>
+              <div class="fg"><label>Tell Us About Your Wellness Journey</label><textarea style="height:120px;" placeholder="Share any health history, goals, or things you'd like Kay to know before your session…"></textarea></div>
+              <button type="button" class="form-btn" onclick="submitForm('reserve-form','reserve-success')">Reserve My Experience</button>
+              <p class="form-note">Your details are kept strictly confidential · We respond within 24 hours</p>
+            </form>
+            <div class="success-msg" id="reserve-success">
+              <div class="success-title">Experience Reserved ✦</div>
+              <p class="success-sub">Wonderful! Kay will personally review your request and reach out within 24 hours to finalise your bespoke experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE: BOOK TREATMENT (dynamic)
+═══════════════════════════════════════ -->
+<div id="page-book-treatment" class="page">
+  <div class="subpage" style="background:var(--charcoal);">
+    <div class="subpage-inner">
+      <button class="back-btn" onclick="goTo('home');setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),50)">Back to Services</button>
+      <div class="subpage-grid">
+        <div class="subpage-info">
+          <div class="s-label">Treatment Booking</div>
+          <h1 class="s-title" id="treatment-title">Book <em>Treatment</em></h1>
+          <div class="subpage-divider"></div>
+          <p id="treatment-desc" style="color:var(--text-mid);font-size:0.95rem;line-height:1.9;"></p>
+          <ul id="treatment-benefits" style="margin-top:24px;"></ul>
+          <div style="margin-top:36px;padding:20px 24px;border:1px solid var(--border);background:var(--ink);">
+            <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;">Duration</div>
+            <div id="treatment-duration" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);"></div>
+          </div>
+        </div>
+        <div>
+          <div class="form-box">
+            <div class="form-title">Complete Booking</div>
+            <form id="treatment-form">
+              <div class="form-row-2">
+                <div class="fg"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+                <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+              </div>
+              <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@email.com" required></div>
+              <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+              <div class="fg" id="treatment-service-field">
+                <label>Treatment</label>
+                <input type="text" id="treatment-service-input" readonly style="opacity:0.7;cursor:not-allowed;">
+              </div>
+              <div class="fg"><label>Preferred Date</label><input type="date"></div>
+              <div class="fg"><label>Preferred Time</label>
+                <select>
+                  <option value="">Select a time…</option>
+                  <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+                  <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                  <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+                </select>
+              </div>
+              <div class="fg"><label>Health Notes</label><textarea placeholder="Any health conditions, allergies, or requests Kay should know…"></textarea></div>
+              <button type="button" class="form-btn" onclick="submitForm('treatment-form','treatment-success')">Confirm Treatment Booking</button>
+              <p class="form-note">Free cancellation up to 48 hours before · Confirmation within 24 hours</p>
+            </form>
+            <div class="success-msg" id="treatment-success">
+              <div class="success-title">Treatment Booked ✦</div>
+              <p class="success-sub">Your treatment booking is confirmed. Kay's team will send a confirmation to your email within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE: BOOK A CONSULTATION
+═══════════════════════════════════════ -->
+<div id="page-consultation" class="page">
+  <div class="subpage" style="background:var(--obsidian);">
+    <div class="subpage-inner">
+      <button class="back-btn" onclick="goTo('home')">Back to Home</button>
+      <div class="subpage-grid">
+        <div class="subpage-info">
+          <div class="s-label">With Kay Bodude</div>
+          <h1 class="s-title">Book a <em>Consultation</em></h1>
+          <div class="subpage-divider"></div>
+          <p>Kay's consulting services are designed for healthcare entrepreneurs and business owners. Whether you're launching a group home, assisted living facility, home health agency, or any healthcare business — Kay's 30+ years of expertise will give you a clear, actionable path forward.</p>
+          <ul style="margin-top:24px;">
+            <li>One-on-one Zoom session with Kay Bodude</li>
+            <li>Licensing, compliance &amp; regulatory guidance</li>
+            <li>Business structure and operations planning</li>
+            <li>Staffing, hiring &amp; training strategy</li>
+            <li>Marketing and client acquisition for healthcare</li>
+            <li>Ongoing advisory packages available</li>
+          </ul>
+          <div style="margin-top:36px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,110,0.04);">
+            <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--cream);line-height:1.65;">"I've helped countless entrepreneurs turn their healthcare vision into a thriving, compliant business. Let me help you do the same."</p>
+            <p style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-muted);margin-top:12px;">— Kay Bodude, Healthcare Consultant</p>
+          </div>
+          <div style="margin-top:28px;padding:20px 24px;border:1px solid var(--border);background:var(--ink);">
+            <div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;">Format</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);">Zoom · 60 minutes</div>
+            <div style="font-size:0.78rem;color:var(--text-mid);margin-top:6px;">Invoice &amp; Zoom link sent after booking confirmed</div>
+          </div>
+        </div>
+        <div>
+          <div class="form-box">
+            <div class="form-title">Request a Consultation</div>
+            <form id="consult-form">
+              <div class="form-row-2">
+                <div class="fg"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+                <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+              </div>
+              <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@email.com" required></div>
+              <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+              <div class="fg">
+                <label>Business Type</label>
+                <select>
+                  <option value="">What are you looking to open?</option>
+                  <option>Group Home</option>
+                  <option>Assisted Living Facility</option>
+                  <option>Home Health Agency</option>
+                  <option>Adult Day Care Center</option>
+                  <option>Other Healthcare Business</option>
+                  <option>Existing Business — Need Guidance</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Current Stage</label>
+                <select>
+                  <option value="">Where are you in the process?</option>
+                  <option>Just an idea — researching</option>
+                  <option>Planning phase — need a roadmap</option>
+                  <option>In progress — need specific help</option>
+                  <option>Already open — seeking improvement</option>
+                </select>
+              </div>
+              <div class="fg"><label>Preferred Date for Zoom</label><input type="date"></div>
+              <div class="fg"><label>Tell Kay About Your Vision</label><textarea style="height:120px;" placeholder="Describe your business idea, what state you're in, your biggest challenge, or what you most need help with…"></textarea></div>
+              <button type="button" class="form-btn" onclick="submitForm('consult-form','consult-success')">Request Consultation</button>
+              <p class="form-note">Invoice &amp; Zoom link sent after confirmation · Sessions conducted via Zoom</p>
+            </form>
+            <div class="success-msg" id="consult-success">
+              <div class="success-title">Request Received ✦</div>
+              <p class="success-sub">Kay will personally review your request and reach out within 24 hours with your invoice and Zoom link to confirm the session.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE: PRIVACY POLICY
+═══════════════════════════════════════ -->
+<div id="page-privacy" class="page">
+  <div class="subpage" style="background:var(--obsidian);">
+    <div class="subpage-inner" style="max-width:780px;">
+      <button class="back-btn" onclick="goTo('home')">Back to Home</button>
+
+      <div class="subpage-header">
+        <div class="s-label">Legal</div>
+        <h1 class="s-title">Privacy <em>Policy</em></h1>
+        <div class="subpage-divider"></div>
+        <p style="color:var(--text-mid);font-size:0.88rem;letter-spacing:0.06em;">Last updated: February 2026</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:48px;">
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">1. Introduction</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;">Best Care Wellness Center ("we," "our," or "us") is committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage our services. Please read it carefully. If you disagree with any terms, please discontinue use of our site.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">2. Information We Collect</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-bottom:16px;">We may collect the following categories of personal information when you submit a booking request, enquiry, or consultation form:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span><span><strong style="color:var(--cream);font-weight:400;">Identity Data</strong> — first name, last name</span></li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span><span><strong style="color:var(--cream);font-weight:400;">Contact Data</strong> — email address, phone number</span></li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span><span><strong style="color:var(--cream);font-weight:400;">Health Data</strong> — health notes or conditions you voluntarily share for treatment purposes</span></li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span><span><strong style="color:var(--cream);font-weight:400;">Booking Data</strong> — preferred dates, treatment selections, and appointment preferences</span></li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span><span><strong style="color:var(--cream);font-weight:400;">Technical Data</strong> — IP address, browser type, and pages visited (collected automatically via standard web analytics)</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">3. How We Use Your Information</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-bottom:16px;">We use the information we collect solely to:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Confirm and manage your appointments and bookings</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Personalise your treatment experience</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Respond to your enquiries and consultation requests</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Send appointment confirmations, reminders, and follow-up care information</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Improve the quality of our services and website experience</li>
+          </ul>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-top:16px;">We do not sell, rent, or trade your personal information to any third party for marketing purposes.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">4. Health Information</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;">Any health-related information you provide is treated with the utmost confidentiality. It is used exclusively to ensure the safety and effectiveness of your treatment, and is accessible only to Kay Bodude and directly involved clinical staff. We handle health data in accordance with applicable healthcare privacy standards.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">5. Data Retention</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;">We retain your personal information only for as long as necessary to fulfil the purposes for which it was collected, including for legal, accounting, or reporting requirements. Client records are typically retained for a period of 7 years following your last appointment, after which they are securely deleted.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">6. Your Rights</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-bottom:16px;">You have the right to:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Request access to the personal data we hold about you</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Request correction of inaccurate or incomplete data</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Request deletion of your personal data, subject to legal obligations</li>
+            <li style="display:flex;gap:12px;color:var(--text-mid);font-size:0.9rem;line-height:1.7;"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;">✦</span>Opt out of any marketing communications at any time</li>
+          </ul>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-top:16px;">To exercise any of these rights, please contact us at <span style="color:var(--gold);">info@wearebestcare.com</span>.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">7. Cookies</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;">Our website may use cookies to enhance your browsing experience. You can choose to disable cookies through your browser settings at any time. Disabling cookies will not affect your ability to use the booking forms or access our services.</p>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:14px;color:var(--cream);">8. Contact Us</h2>
+          <p style="color:var(--text-mid);font-size:0.92rem;line-height:1.95;margin-bottom:20px;">If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your data, please reach out to us directly:</p>
+          <div style="padding:28px 32px;background:var(--ink);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px;">
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">Business</div><div style="font-size:0.92rem;color:var(--cream);">Best Care Wellness Center</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">Address</div><div style="font-size:0.92rem;color:var(--cream);">321 W. Hatcher Road, Phoenix, AZ 85021</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">Email</div><div style="font-size:0.92rem;color:var(--gold);">info@wearebestcare.com</div></div>
+          </div>
+        </div>
+
+        <div style="padding-top:32px;border-top:1px solid var(--border);">
+          <p style="color:var(--text-dim);font-size:0.78rem;line-height:1.8;">This Privacy Policy may be updated periodically to reflect changes in our practices or legal requirements. We encourage you to review it regularly. Continued use of our services following any changes constitutes your acceptance of the updated policy.</p>
+          <span class="btn-outline" onclick="goTo('home')" style="display:inline-block;margin-top:32px;">← Return to Home</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── TREATMENT DATA ──
+const treatments = {
+  'Body Contouring &amp; Lymphatic Drainage': {
+    desc: 'Advanced sculpting and drainage techniques that stimulate circulation, reduce bloat, and reveal your body\'s natural contours — delivering visible, lasting results from the very first session.',
+    benefits: ['Reduces fluid retention and bloating','Defines and sculpts natural contours','Stimulates lymphatic circulation','Improves skin texture and tone','Results visible after first session'],
+    duration: '60 – 90 minutes'
+  },
+  'Myers Cocktail IV Hydration': {
+    desc: 'A premium intravenous blend of essential vitamins and minerals administered by clinical professionals to deeply elevate your energy, immunity, and overall vitality from the inside out.',
+    benefits: ['Immediate energy and vitality boost','Strengthens immune system function','Deep cellular hydration','Reduces fatigue and brain fog','Supports skin health and glow'],
+    duration: '45 – 60 minutes'
+  },
+  'Vibration Therapy': {
+    desc: 'Whole-body vibration sessions that strengthen muscles, improve bone density, enhance flexibility, and stimulate deep metabolic function — all in a single, focused treatment.',
+    benefits: ['Increases muscle strength and tone','Improves bone density over time','Enhances flexibility and balance','Stimulates metabolism','Reduces stress hormones'],
+    duration: '30 – 45 minutes'
+  },
+  'Express Wellness Session': {
+    desc: 'Precisely crafted 30-minute treatments for the discerning client who demands maximum results — luxury care that fits within a busy schedule without ever compromising on quality.',
+    benefits: ['Maximum results in minimal time','Tailored to your specific need that day','Perfect for regular maintenance','No downtime required','Available Mon–Sat'],
+    duration: '30 minutes'
+  }
+};
+
+// ── NAVIGATION ──
+function goTo(page, param) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+
+  // Show nav only on home page
+  const nav = document.querySelector('nav');
+  const drawer = document.getElementById('navDrawer');
+  if (page === 'home') {
+    nav.style.display = 'flex';
+  } else {
+    nav.style.display = 'none';
+    drawer.classList.remove('open');
+  }
+
+  if (page === 'book-treatment' && param) {
+    const key = param;
+    const data = treatments[key] || treatments[Object.keys(treatments).find(k => k.includes(param.split(' ')[0]))] || {};
+    document.getElementById('treatment-title').innerHTML = 'Book <em>' + (key.split('&')[0].trim()) + '</em>';
+    document.getElementById('treatment-desc').textContent = data.desc || '';
+    document.getElementById('treatment-duration').textContent = data.duration || '';
+    document.getElementById('treatment-service-input').value = key.replace('&amp;','&');
+    const ul = document.getElementById('treatment-benefits');
+    ul.innerHTML = (data.benefits || []).map(b => '<li>' + b + '</li>').join('');
+    // Pre-select on book-session page too
+    const bsSel = document.getElementById('bs-service');
+    if (bsSel) {
+      for(let o of bsSel.options) if(o.text.includes(key.split(' ')[0])) { o.selected = true; break; }
+    }
+  }
+}
+
+function scrollToSection(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 50);
+}
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('navDrawer').classList.toggle('open');
+}
+
+// ── SERVICE SELECTOR on Book a Session page ──
+function selectService(card, name) {
+  document.querySelectorAll('.session-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const sel = document.getElementById('bs-service');
+  for (let o of sel.options) {
+    if (o.text.includes(name.split('/')[0].trim())) { o.selected = true; break; }
+  }
+}
+
+// ── FORM SUBMIT ──
+function submitForm(formId, successId) {
+  const form = document.getElementById(formId);
+  const success = document.getElementById(successId);
+  if (!success) return;
+  // Hide the whole form-box, show success
+  if (form) {
+    const box = form.closest ? form.closest('.form-box') : null;
+    if (box) box.style.display = 'none';
+    else form.style.display = 'none';
+  }
+  success.style.display = 'block';
+}
+</script>
+</body>
+</html>
